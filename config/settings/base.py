@@ -1,4 +1,5 @@
 from pathlib import Path
+from datetime import timedelta
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
@@ -16,9 +17,43 @@ INSTALLED_APPS = [
     # --- THÊM VÀO ĐÂY ---
     'rest_framework',
     'corsheaders',
-    'apps.api.apps.ApiConfig',
+    'rest_framework_simplejwt',
+    'rest_framework_simplejwt.token_blacklist',
+    'apps.products.apps.ProductsConfig',
+    'apps.users.apps.UsersConfig',
+    'apps.orders.apps.OrdersConfig',
+    'apps.carts.apps.CartsConfig',
 ]
 
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': (
+        'rest_framework_simplejwt.authentication.JWTAuthentication',
+    ),
+    'DEFAULT_PERMISSION_CLASSES': (
+        'rest_framework.permissions.IsAuthenticatedOrReadOnly',
+    ),
+    'DEFAULT_RENDERER_CLASSES': (
+        'config.renderers.CustomJSONRenderer',
+    ),
+    'DEFAULT_PARSER_CLASSES': (
+        'rest_framework.parsers.JSONParser',
+    ),
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 12,
+    'DEFAULT_FILTER_BACKENDS': (
+        'rest_framework.filters.SearchFilter',
+        'rest_framework.filters.OrderingFilter',
+    ),
+    'EXCEPTION_HANDLER': 'config.exceptions.custom_exception_handler',
+}
+# Cấu hình thời gian sống của Token
+SIMPLE_JWT = {
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=15),  # Key chính sống 15 phút
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),    # Key làm mới sống 1 ngày
+    'ROTATE_REFRESH_TOKENS': True,                  # Mỗi lần dùng refresh token sẽ cấp cái mới
+    'BLACKLIST_AFTER_ROTATION': True,               # Vô hiệu hóa token cũ sau khi đổi
+    'AUTH_HEADER_TYPES': ('Bearer',),
+}
 MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
@@ -56,6 +91,7 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
+AUTH_USER_MODEL = 'users.User'
 
 AUTH_PASSWORD_VALIDATORS = [
     {

@@ -1,0 +1,16 @@
+----------------PowerShell-----------------
+# 1. Xóa file Database
+Remove-Item db.sqlite3 -ErrorAction SilentlyContinue
+
+# 2. Xóa các file migration của apps (giữ lại __init__.py)
+Get-ChildItem "apps/*/migrations/*.py" | Where-Object { $_.Name -ne "__init__.py" } | Remove-Item
+
+----------------CMD-----------------
+Khởi tạo lại cấu trúc
+python manage.py makemigrations 
+
+xây dựng bảng
+python manage.py migrate
+
+Tạo lại tài khoản quản trị
+python manage.py createsuperuser
