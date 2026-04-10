@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Môi trường ảo (Virtual Environments)
+venv/
+env/
+ENV/
+.env/
+
+# Tệp cấu hình bảo mật (Chứa SECRET_KEY, DB_PASSWORD, v.v.)
+.env
+local_settings.py
+
+# Cơ sở dữ liệu cục bộ (SQLite)
+*.sqlite3
+
+# Thư mục chứa tệp tĩnh và media khi deploy
+static/
+staticfiles/
+media/
+
+# Log tệp và tệp tạm
+*.log
+tmp/
+
+# IDE và trình soạn thảo (VS Code, PyCharm)
+.vscode/
+.idea/
+.DS_Store
